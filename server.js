@@ -7,7 +7,9 @@ const unlinkFile = util.promisify(fs.unlink);
 const mysql  = require("mysql")
 const formidable = require("formidable")
 const mv = require("mv");
+var connection = mysql.createConnection(process.env.JAWSDB_URL);
 
+connection.connect();
 
 
 const port = process.env.PORT || 3000;
