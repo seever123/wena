@@ -7,9 +7,7 @@ const unlinkFile = util.promisify(fs.unlink);
 const mysql  = require("mysql")
 const formidable = require("formidable")
 const mv = require("mv");
-var connection = mysql.createConnection(process.env.JAWSDB_URL);
 
-connection.connect();
 
 
 const port = process.env.PORT || 3000;
@@ -26,12 +24,20 @@ app.set("view engine", "ejs");
 // For accessing public folder
 app.use(express.static("public"));
 
+let connection; 
+
+if (process.env.JAWSDB_URL) {
+  connection = mysql.createConnection(process.env.JAWSDB_URL);
+}else{
+
+connection.connect();
 const connection = mysql.createPool({
   host:"oliadkuxrl9xdugh.chr7pe7iynqr.eu-west-1.rds.amazonaws.com",
   user:"g212ufn03hkko6fd",
   password:"v9oysl5m1dktgs9m",
   database:"l2j6kjgardnpobwo"
 })
+}
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
