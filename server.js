@@ -25,10 +25,10 @@ app.set("view engine", "ejs");
 app.use(express.static("public"));
 
 const connection = mysql.createPool({
-  host:"sql202.infinityfree.com",
-  user:"if0_34908031",
-  password:"AVnr1hqxrItE",
-  database:"mail_images"
+  host:"oliadkuxrl9xdugh.chr7pe7iynqr.eu-west-1.rds.amazonaws.com",
+  user:"g212ufn03hkko6fd",
+  password:"v9oysl5m1dktgs9m",
+  database:"l2j6kjgardnpobwo"
 })
 
 const storage = multer.diskStorage({
