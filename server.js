@@ -25,9 +25,9 @@ app.set("view engine", "ejs");
 app.use(express.static("public"));
 
 const connection = mysql.createPool({
-  host:"localhost",
-  user:"root",
-  password:"",
+  host:"sql202.infinityfree.com",
+  user:"if0_34908031",
+  password:"AVnr1hqxrItE",
   database:"mail_images"
 })
 
