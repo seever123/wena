@@ -1,0 +1,8 @@
+@font-face {
+	font-family: 'UniSIRWAN Malmoom';
+	src: url(/assets/fonts/UniSIRWANMalmoom.woff2?h=5a2662cff7a7a693fe87027c2e97213c) format('woff2'),
+	url(/assets/fonts/UniSIRWANMalmoom.woff?h=5a2662cff7a7a693fe87027c2e97213c) format('woff');
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}

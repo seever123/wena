@@ -1,0 +1,21 @@
+.letter_img {
+  /*box-shadow: 5px 10px #888888;*/
+  padding: -23em;
+  border: 16px solid transparent;
+  border-image: 16 repeating-linear-gradient(-45deg, red 0, red 1em, transparent 0, transparent 2em, #58a 0, #58a 3em, transparent 0, transparent 4em);
+  /*max-width: 20em;*/
+  font: 100%/1.6 Baskerville, Palatino, serif;
+}
+
+.interact_page_container {
+  filter: brightness(80%);
+}
+
+.interface_heading {
+  font-family: 'UniSIRWAN Kamva';
+}
+
+#how_to_button a {
+  text-decoration: none;
+}
+
