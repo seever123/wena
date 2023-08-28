@@ -8,7 +8,7 @@ const mysql  = require("mysql")
 const formidable = require("formidable")
 const mv = require("mv");
 const { uploadFile, getFileStream } = require('./s3')
-require('dotenv').config()
+
 
 
 
@@ -192,8 +192,7 @@ app.post("/upload", (req, res) => {
             "_" +
             uniqueSuffix +
             path.extname(  files[ele][0]["originalFilename"]);
-
-  
+              
           mv(oldPath,newPath,(err)=>{
             if(err){
               console.log(err);
