@@ -96,7 +96,7 @@ app.get("/", (req, res) => {
 
 app.get('/dashboard', (req, res) => {
   // Render the dashboard page
-  res.render('dashboard');
+  res.render('./views/dashboard');
 });
 
 
