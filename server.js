@@ -1,6 +1,5 @@
 const express = require("express");
 const multer = require("multer");
-const multerS3 = require('multer-s3');
 const path = require("path");
 const fs = require("fs");
 const util = require("util");
@@ -81,21 +80,6 @@ const upload = multer({
   }
 }).any()
 
-const s3 = new AWS.S3();
-
-const uploadToS3 = multer({
-  storage: multerS3({
-    s3: s3,
-    bucket: 'wena',
-    acl: 'public-read',
-    metadata: function (req, file, cb) {
-      cb(null, {fieldName: file.fieldname});
-    },
-    key: function (req, file, cb) {
-      cb(null, Date.now().toString())
-    }
-  })
-});
 
 
 app.get("/", (req, res) => {
@@ -167,10 +151,6 @@ app.post("/upload", (req, res) => {
       return
     }
 
-app.post('/upload', uploadToS3.array('images', 10), (req, res, next) => {
-  res.send('Successfully uploaded ' + req.files.length + ' files!')
-});
-
 
     console.log(fields);
 
@@ -213,7 +193,7 @@ app.post('/upload', uploadToS3.array('images', 10), (req, res, next) => {
             uniqueSuffix +
             path.extname(  files[ele][0]["originalFilename"]);
 
-
+  
           mv(oldPath,newPath,(err)=>{
             if(err){
               console.log(err);
