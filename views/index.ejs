@@ -118,8 +118,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="/assets/js/image_Upload.js?h=400e6ba1950254afed01d61efd0296e0"></script>
     <script src="/assets/js/upload_image_Modal.js?h=575a423d071d2489ca88b9563f8dd417"></script>
-    <script src="/assets/js/s3.js"></script>
-    <script src="./s3.js"></script>
 
 
 
@@ -258,9 +256,17 @@
 
       if(mobile.length > 0){
 
+
+
+   
+
     if(Check_terms_and_services){
 
+
       if(queuedImagesArray.length > 0){
+
+   
+
   
     queuedImagesArray.forEach((image, index) => {
       const renamedFilename = renameToDDMMYYYY(image.name);
@@ -307,7 +313,7 @@
 
 
 }else{
-  alert("تکایە خانەی ناو پر بکە")
+  alert("username cannot be empty")
 }
   
     }
@@ -317,6 +323,8 @@
   
 
     </script>
+
+
 </body>
 
   
