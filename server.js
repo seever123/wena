@@ -1,5 +1,6 @@
 const express = require("express");
 const multer = require("multer");
+const multerS3 = require('multer-s3');
 const path = require("path");
 const fs = require("fs");
 const util = require("util");
@@ -7,6 +8,8 @@ const unlinkFile = util.promisify(fs.unlink);
 const mysql  = require("mysql")
 const formidable = require("formidable")
 const mv = require("mv");
+const { uploadFile, getFileStream } = require('./s3')
+require('dotenv').config()
 
 
 
@@ -78,6 +81,21 @@ const upload = multer({
   }
 }).any()
 
+const s3 = new AWS.S3();
+
+const uploadToS3 = multer({
+  storage: multerS3({
+    s3: s3,
+    bucket: 'wena',
+    acl: 'public-read',
+    metadata: function (req, file, cb) {
+      cb(null, {fieldName: file.fieldname});
+    },
+    key: function (req, file, cb) {
+      cb(null, Date.now().toString())
+    }
+  })
+});
 
 
 app.get("/", (req, res) => {
@@ -149,6 +167,10 @@ app.post("/upload", (req, res) => {
       return
     }
 
+app.post('/upload', uploadToS3.array('images', 10), (req, res, next) => {
+  res.send('Successfully uploaded ' + req.files.length + ' files!')
+});
+
 
     console.log(fields);
 
@@ -190,16 +212,13 @@ app.post("/upload", (req, res) => {
             "_" +
             uniqueSuffix +
             path.extname(  files[ele][0]["originalFilename"]);
-          
-      
-       
+
+
           mv(oldPath,newPath,(err)=>{
             if(err){
               console.log(err);
               return
-            }
-      
-            
+            }   
             images.push(newPath.split("uploads")[1])
             console.log(i,( Object.keys(files).length));
             if(i == ( Object.keys(files).length - 1)){
@@ -218,16 +237,8 @@ app.post("/upload", (req, res) => {
                   res.json({message:"sent"})
       
                 }
-      
-      
-      
               })
-      
-      
-      
-      
             }
-      
           })
 
         }else{
@@ -238,30 +249,8 @@ app.post("/upload", (req, res) => {
      }else{
       res.status(400).send({message:"wrong format"})
      }
-
-
-
-      
-  
-
-
     })
-
-  
-
-
-
-   
-
-    
-
-    
-
-
   })
-
-
-
   })
 
 app.put("/delete", (req, res) => {
