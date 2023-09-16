@@ -206,9 +206,6 @@ tr:nth-child(even) {
    padding: 20px;
    width: 80vw;
 
-   overflow-y: auto;
-   height: 90vh;
-
    justify-content: center;
 }
 

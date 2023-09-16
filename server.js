@@ -24,20 +24,14 @@ app.set("view engine", "ejs");
 // For accessing public folder
 app.use(express.static("public"));
 
-let connection; 
 
-if (process.env.JAWSDB_URL) {
-  connection = mysql.createConnection(process.env.JAWSDB_URL);
-}else{
 
-connection.connect();
 const connection = mysql.createPool({
-  host:"oliadkuxrl9xdugh.chr7pe7iynqr.eu-west-1.rds.amazonaws.com",
-  user:"g212ufn03hkko6fd",
-  password:"v9oysl5m1dktgs9m",
-  database:"l2j6kjgardnpobwo"
+  host:"localhost",
+  user:"root",
+  password:"",
+  database:"mail_images"
 })
-}
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
@@ -81,6 +75,11 @@ const upload = multer({
 
 
 app.get("/", (req, res) => {
+  res.render("home.ejs"); // Assuming "placeholder" is the name of your EJS template file.
+});
+
+
+app.get("/index", (req, res) => {
   let images = []
   fs.readdir("./public/uploads/", (err, files) => {
     if(!err){
@@ -93,7 +92,6 @@ app.get("/", (req, res) => {
     }
   });  
 })
-
 
 
 app.get("/dashboard", (req, res) => {
@@ -194,50 +192,43 @@ app.post("/upload", (req, res) => {
           
       
        
-       setTimeout(() => {
-        mv(oldPath,newPath,(err)=>{
-          if(err){
-            console.log(err);
-            return
-          }
-          
-        
-          
-          images.push(newPath.split("uploads")[1])
-          
-          setTimeout(() => {
+          mv(oldPath,newPath,(err)=>{
+            if(err){
+              console.log(err);
+              return
+            }
+      
             
-          if(i == ( Object.keys(files).length - 1)){
-            console.log(i,( Object.keys(files).length - 1));
-            console.log("images",images);
-    
-            const sql = "INSERT INTO mails(username,phone,comments,service1,service2,service3,service4,images,date) VALUES (?,?,?,?,?,?,?,?,?)"
-    
-            connection.query(sql,[username,mobile,comments,service1 == "true" ? 1 : 0,service2  == "true" ? 1 : 0,service3  == "true" ? 1 : 0,service4  == "true" ? 1 : 0,JSON.stringify(images),getFullDate()],(err,data)=>{
-              if(err){
-                console.log(err);
-                res.status(500).send(err)
-              }
-    
-              if(data){
-    
-                res.json({message:"sent"})
-    
-              }
-    
-    
-    
-            })
-    
-    
-    
-    
-          }
-          }, 500);
-    
-        })
+            images.push(newPath.split("uploads")[1])
+            console.log(i,( Object.keys(files).length));
+            if(i == ( Object.keys(files).length - 1)){
+              console.log("images",images);
+      
+              const sql = "INSERT INTO mails(username,phone,comments,service1,service2,service3,service4,images,date) VALUES (?,?,?,?,?,?,?,?,?)"
+      
+              connection.query(sql,[username,mobile,comments,service1 == "true" ? 1 : 0,service2  == "true" ? 1 : 0,service3  == "true" ? 1 : 0,service4  == "true" ? 1 : 0,JSON.stringify(images),getFullDate()],(err,data)=>{
+                if(err){
+                  console.log(err);
+                  res.status(500).send(err)
+                }
+      
+                if(data){
+      
+                  res.json({message:"sent"})
+      
+                }
+      
+      
+      
+              })
+      
+      
+      
+      
+            }
+      
+          })
 
-       }, 500);
         }else{
             res.statusMessage = (err === "Please upload images only" ? err : "Photo exceeds limit of 10MB") ;
             res.status(400).end()

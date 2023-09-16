@@ -1,3 +1,7 @@
+.modal-body{
+  scrollbar-width:thin !important;
+}
+
 .letter_img {
   /*box-shadow: 5px 10px #888888;*/
   padding: -23em;
@@ -8,7 +12,7 @@
 }
 
 .interact_page_container {
-  filter: brightness(80%);
+  filter: brightness(90%);
 }
 
 .interface_heading {
@@ -19,3 +23,18 @@
   text-decoration: none;
 }
 
+.legalContent {
+  direction: rtl;
+}
+
+.modal-header .btn-close {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.btn-dark{
+  width: 100%;
+}
+.btn-close{
+  box-shadow: none !important;
+}
