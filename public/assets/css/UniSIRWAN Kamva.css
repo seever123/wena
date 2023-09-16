@@ -1,0 +1,8 @@
+@font-face {
+	font-family: 'UniSIRWAN Kamva';
+	src: url(/assets/fonts/UniSIRWANKamva.woff2?h=429ce5c5aa16ad7ed62d1fe44c14ad83) format('woff2'),
+	url(/assets/fonts/UniSIRWANKamva.woff?h=429ce5c5aa16ad7ed62d1fe44c14ad83) format('woff');
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}

@@ -1,0 +1,199 @@
+.server-message {
+  width: 100%;
+  padding: 16px;
+  border-radius: 5px;
+}
+
+.file {
+  /*width: 100%;*/
+  /*height: 100%;*/
+  /*position: absolute;*/
+  /*opacity: 0;*/
+  cursor: pointer;
+}
+
+.saved-div, .queued-div {
+  width: 100%;
+  min-height: 150px;
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 15px;
+  position: relative;
+  border-radius: 5px;
+  border: 3px dashed rgba(86,86,86,0.5);
+  background-color: rgba(255,255,255,0.3);
+}
+
+.saved-div .image, .queued-div .image {
+  height: 150px;
+  border-radius: 5px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  position: relative;
+}
+
+.saved-div .image:nth-child(4n), .queued-div .image:nth-child(4n) {
+  margin-right: 0;
+}
+
+.saved-div .image img, .queued-div .image img {
+  height: 100%;
+  width: 100%;
+}
+
+.saved-div .image span, .queued-div .image span {
+  position: absolute;
+  top: -4px;
+  right: 4px;
+  cursor: pointer;
+  font-size: 22px;
+  color: white;
+}
+
+.saved-div .image span:hover, .queued-div .image span:hover {
+  opacity: 0.8;
+}
+
+.saved-div .span--hidden, .queued-div .span--hidden {
+  visibility: hidden;
+}
+
+/* Add spacing between input-div sections */
+
+.input-div {
+  /*margin-bottom: 20px;*/
+}
+
+/* Style the new input fields */
+
+.input-div label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.input-div input {
+  /*width: 100%;*/
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+/* Adjust RTL input style */
+
+.input-div input[dir="rtl"] {
+  text-align: right;
+}
+
+/* Style the browse button */
+
+.input-div .browse {
+  /*color: black;*/
+  /*font-weight: bold;*/
+  cursor: pointer;
+}
+
+/* Add some space between elements */
+
+.input-div p {
+  margin-top: 10px;
+}
+
+.Chatgpt_here div, form, header {
+  align-self: center !important;
+  vertical-align: middle !important;
+  align-content: center !important;
+  align-items: center !important;
+  font-family: 'UniSIRWAN Kamva';
+  /*font-weight: 100;*/
+  text-decoration: none!important;
+}
+
+#Check_removeBlemishes:checked ~ .serviceOption {
+  background-color: rgb(119,112,83);
+  color: #ffffff;
+  border-radius: 3px;
+  gap: 5px;
+  padding: 5px;
+  line-height: 1;
+  font-weight: 100;
+}
+
+#Check_increaseQuality:checked ~ .serviceOption {
+  background-color: rgb(119,112,83);
+  color: #ffffff;
+  border-radius: 3px;
+  gap: 5px;
+  padding: 5px;
+  line-height: 1;
+  font-weight: 100;
+}
+
+#Check_colorize:checked ~ .serviceOption {
+  background-color: rgb(119,112,83);
+  color: #ffffff;
+  border-radius: 3px;
+  gap: 5px;
+  padding: 5px;
+  line-height: 1;
+  font-weight: 100;
+}
+
+#Check_repairRippedParts:checked ~ .serviceOption {
+  background-color: rgb(119,112,83);
+  color: #ffffff;
+  border-radius: 3px;
+  gap: 5px;
+  padding: 5px;
+  line-height: 1;
+  font-weight: 100;
+}
+
+#Check_terms_and_services:checked ~ .serviceOption {
+  background-color: rgb(119,112,83);
+  color: #ffffff;
+  border-radius: 3px;
+  gap: 5px;
+  padding: 5px;
+  line-height: 1;
+  font-weight: 100;
+}
+
+.form-check-input {
+  border: dashed 3px #777053!important;
+  background-color: rgba(0,0,0,0)!important;
+  border-radius: 0px!important;
+}
+
+.form-check-input:checked {
+  border: dashed 3px #777053!important;
+  background-color: rgb(119,112,83)!important;
+}
+
+.form-check-input:checked[type=checkbox] {
+  background-image: url("/assets/img/Grunge%20Check_2.svg?h=200207a47476ac63043efa526d005acb");
+}
+
+@media (min-width: 576px) {
+  .Chatgpt_here, .information_form, .ordersColumn {
+    padding: 20px!important;
+  }
+}
+
+@media (max-width: 577px) {
+  .Chatgpt_here, .information_form, .ordersColumn {
+    padding: 12px 10px!important;
+  }
+}
+
+.buttonContainers {
+  margin-top: 2%;
+}
+
+.buttonContainers .btn:focus {
+  /*outline: none!important;*/
+  outline: 0!important;
+}
+
